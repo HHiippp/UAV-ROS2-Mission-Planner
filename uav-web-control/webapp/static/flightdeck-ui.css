@@ -1,0 +1,81 @@
+#planner .planner-grid {
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  align-items: start;
+}
+#planner .planner-grid article { min-width: 0; }
+#planner #planMap { display: block; width: 100%; }
+#planner > .panel { margin-bottom: 14px; }
+#planEditorState { line-height: 1.5; }
+#planSummary, #startReason { margin: 8px 0; }
+.replay-phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.replay-phases button { padding: 5px 9px; font-size: .85rem; }
+#runContent[hidden] { display: none; }
+@media (max-width: 950px) {
+  #planner .planner-grid { grid-template-columns: minmax(0, 1fr); }
+}
+#planMap [role="button"] { cursor: pointer; }
+#planMap [role="button"]:focus { stroke: #ed9d39; stroke-width: 3px; }
+#planList .point-row:focus-within { outline: 2px solid #719fcb; outline-offset: 2px; }
+aside .workspace.nav-group { margin-top: 20px; margin-bottom: 7px; }
+#planner .plan-actions .plan-handoff { margin: 0 0 4px; }
+.overview-start { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:12px; }
+.overview-start h2 { margin-bottom:5px; }
+.overview-start p { margin:0; }
+.overview-actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.overview-counts { margin:14px 0; }
+.dashGrid > details { align-self:start; }
+.dashGrid > details[open] > summary { margin-bottom:12px; }
+.saved-plan-fields { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:14px; }
+.saved-plan-fields select,.saved-plan-fields input { width:100%; margin-bottom:6px; }
+#planner .plan-actions label { display:block; }
+#planner .plan-actions input { width:100%; }
+.run-section { margin-top:16px; padding-top:12px; border-top:1px solid var(--line, #d5dfe7); }
+#delta:not([hidden]) { margin:16px 0; }
+#removeRunDialog { border:1px solid var(--line, #d5dfe7); border-radius:12px; width:min(480px, 90vw); padding:22px; background:var(--paper,#fff); color:var(--ink,#162d43); }
+#removeRunDialog::backdrop { background:rgb(12 25 40 / 58%); }
+#removeRunDescription { overflow-wrap:anywhere; }
+#removeRunDialog .remove-confirm { background:#a33232; border-color:#a33232; color:white; }
+@media (max-width:640px) { .saved-plan-fields { grid-template-columns:1fr; } }
+
+main > .utilities { justify-content: flex-end; min-height: 44px; padding-block: 5px; }
+.overview-start { padding-block: 12px; }
+.overview-start .overview-actions button { width: auto; }
+.latest-run { border-left: 3px solid var(--accent, #23775f); padding-inline-start: 12px; }
+#control .sim-controls #notice { padding: 3px 0; margin: 2px 0 0; background: transparent; border: 0; }
+#control .sim-controls h2 { margin-bottom: 0; }
+#control .sim-actions { flex-wrap: wrap; justify-content: flex-end; }
+.mission-brief { padding: 10px; border: 1px solid var(--line, #dae3eb); border-radius: 8px; font-weight: 600; }
+#missionResult { width: 100%; margin-top: 8px; }
+#planner .plan-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 16px; }
+.plan-identity #savedFeedback { margin: 0; font-size: .86rem; color: var(--muted); }
+.plan-toolbar-actions, .point-actions, .run-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+#planner #savedPlans { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; flex-basis: 100%; padding: 0; border: 0; margin: 0; }
+#planner :is(#savedName,#planTakeoff,#planHold,#savedChoice) { font: inherit; color: var(--ink); background: var(--paper, #fff); border: 1px solid var(--line,#d5dfe7); border-radius: 7px; padding: 9px 10px; min-height: 40px; }
+#planner #savedName { width: min(100%, 310px); }
+#planner .plan-actions .field-pair { align-items: end; }
+#planner .plan-actions label { font-size: .88rem; line-height: 1.4; }
+#planner .plan-actions input { margin-top: 4px; }
+#planner :is(.point-row,.point-heading) { grid-template-columns: 27px repeat(3,minmax(0,1fr)) minmax(95px,auto); }
+#planner .point-actions button { padding: 5px 6px; font-size: .76rem; min-height: 32px; }
+#planner .plan-more { border-top: 1px solid var(--line,#d5dfe7); padding-top: 8px; }
+#planner .plan-more button { margin-top: 8px; }
+#savedPlanDialog { border:1px solid var(--line,#d5dfe7); border-radius:12px; width:min(480px,90vw); padding:22px; background:var(--paper,#fff); color:var(--ink); }
+#savedPlanDialog::backdrop { background:rgb(12 25 40 / 58%); }
+#savedPlanDialog select { display:block; width:100%; margin: 6px 0 14px; }
+.run-actions { margin: 10px 0; }
+.run-more button { margin-top: 6px; }
+.replay-phases [aria-current="step"] { border-color: var(--accent,#23775f); box-shadow: inset 0 -2px var(--accent,#23775f); font-weight: 700; }
+#compareCharts { margin-top: 18px; }
+#delta table { table-layout: fixed; }
+#delta th:first-child { width: 43%; }
+@media screen and (min-width:951px) { #control .columns { grid-template-columns:minmax(0,1fr) clamp(290px,26vw,390px); } }
+@media (max-width:520px) {
+  #planner .plan-actions .field-pair { grid-template-columns:1fr; }
+  #planner :is(.point-row,.point-heading) { grid-template-columns: 24px repeat(3,minmax(0,1fr)); }
+  #planner .point-actions { grid-column: 2/-1; }
+}

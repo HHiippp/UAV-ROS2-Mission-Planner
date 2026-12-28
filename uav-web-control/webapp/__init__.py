@@ -1,0 +1,1 @@
+"""Local UAV web control."""
